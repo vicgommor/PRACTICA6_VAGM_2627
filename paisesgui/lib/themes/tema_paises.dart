@@ -10,22 +10,16 @@ ThemeData temaPaises = ThemeData(
 
       displayMedium: TextStyle(
           fontWeight: FontWeight.w300,
-          color: Colors.white,
+          color: Colors.black,
           fontFamily: "LeckerliOne",
-          fontSize: 40,
-          shadows: [
-            Shadow(offset: Offset(2, 2), color: Colors.black, blurRadius: 3),
-          ]
+          fontSize: 40
         ),
 
       displaySmall: TextStyle(
           fontWeight: FontWeight.w100,
-          color: Colors.white,
+          color: Colors.black,
           fontFamily: "LeckerliOne",
-          fontSize: 20,
-          shadows: [
-            Shadow(offset: Offset(2, 2), color: Colors.black, blurRadius: 3),
-          ]
+          fontSize: 20
         ),   
   ),
 );

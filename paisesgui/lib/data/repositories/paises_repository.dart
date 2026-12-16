@@ -11,22 +11,27 @@ class PaisesRepository {
   }
 
   Future<List<Continente>> getContinentes() async {
-    return (await api.getContinentes()).map((continente) {
-      return Continente.fromJSON(continente);
-    }).toList();
+    List<dynamic> continentesJSON = await api.getContinentes();
+    List<Continente> continentes = [];
+
+    for (Map<String, dynamic> continenteJSON in continentesJSON) {
+      continentes.add(Continente.fromJSON(continenteJSON));
+    }
+
+    return continentes;
   }
 
   Future<List<Pais>> getPaises(String continente) async {
     List<dynamic> paisesJSON;
     paisesJSON = await api.getPaises(continente);
 
-    List<Pais> lista_pais = [];
+    List<Pais> listaPaises = [];
 
     for (Map<String, dynamic> paisJSON in paisesJSON) {
-      lista_pais.add(Pais.fromJSON(paisJSON));
+      listaPaises.add(Pais.fromJSON(paisJSON));
     }
 
-    return lista_pais;
+    return listaPaises;
   }
 
   Future<Pais?> infoPais(String nombrePais) async {

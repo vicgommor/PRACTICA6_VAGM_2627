@@ -27,17 +27,16 @@ class Pais {
     poblacion = json["poblacion"] ?? "";
     imagen = json["imagen"] ?? "";
     descripcion = json["descripcion"] ?? "";
-    latitud = json["latitud"] ?? 0.0;
-    longitud = json["longitud"] ?? 0.0;
+    if (json["latitud"] != null) {
+      latitud = double.parse(json["latitud"].toString());
+    }
+    if (json["longitud"] != null) {
+      longitud = double.parse(json["longitud"].toString());
+    }
   }
 
   @override
-  String toString() => '''\x1B[34mPaís:\t\x1B[36m$nombre\x1B[0m
-\x1B[34mCapital:\t\x1B[36m$capital\x1B[0m
-\x1B[34mPoblación:\t\x1B[31m$poblacion\n\x1B[0m
-\x1B[34mImagen:\t\x1B[30m$imagen\n\x1B[0m
-\x1B[34mDescripción:\t\x1B[36m$descripcion\n\x1B[0m
-\x1B[34mCoordenadas:\t\x1B[36m($latitud, $longitud)\x1B[0m
-''';
-
+  String toString() {
+    return "País: $nombre, capital: $capital, población: $poblacion, imagen: $imagen, descripción: $descripcion, coordenadas: ($latitud, $longitud)";
+  }
 }

@@ -32,7 +32,6 @@ class MyRegisterFormState extends State<MyRegisterForm> {
           child: ListView(
             padding: const EdgeInsets.all(16.0),
             children: <Widget>[
-              Column(),
               createEmailFormField(),
               createPasswordFormField(),
               createSubmitButton(context),

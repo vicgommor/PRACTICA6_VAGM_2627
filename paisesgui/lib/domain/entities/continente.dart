@@ -21,6 +21,7 @@ class Continente {
   }
 
   @override
-  String toString() => '''\x1B[34mNombre:\t\x1B[36m$nombre\x1B[0m
-\x1B[34mImagen:\t\x1B[36m$imagen\n\x1B[0m''';
+  String toString() {
+    return "Nombre: $nombre, imagen: $imagen";
+  }
 }

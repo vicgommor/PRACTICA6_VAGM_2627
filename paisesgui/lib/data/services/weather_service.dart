@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:convert'; // Para realizar conversiones entre tipos de datos
 import 'package:http/http.dart' as http; // Para realizar peticiones HTTP
 
@@ -11,7 +10,7 @@ class WeatherService {
     // Lanzamos una petición GET mediante el método http.get, y esperamos a la respuesta
     http.Response response = await http.get(Uri.parse(url));
 
-    if (response.statusCode == HttpStatus.ok) {
+    if (response.statusCode == 200) {
       // Descodificamos la respuesta
       String body = utf8.decode(response.bodyBytes);
       final result = jsonDecode(body);
