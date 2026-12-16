@@ -1,6 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:paisesgui/providers/paises_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:paisesgui/domain/entities/continente.dart';
 import 'package:paisesgui/ui/screens/paises_screen.dart';
 import 'package:paisesgui/ui/widgets/my_circular_progress_indicator.dart';
@@ -11,27 +11,30 @@ class ContinentesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var providerPaises = Provider.of<PaisesProvider>(context);
-    
+
     return Scaffold(
-      body: providerPaises.errorContinentes != null
-          ? Center(child: Text(providerPaises.errorContinentes!))
-          : providerPaises.listaContinentes == null
-              ? const MyCircularProgressIndicator()
-              : providerPaises.listaContinentes!.isEmpty
-                  ? const Center(child: Text("No hay datos disponibles"))
-                  : Center(
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: _creaListaContinentes(providerPaises.listaContinentes!),
-              ),
-            ),
+      body: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: providerPaises.errorContinentes != null
+                ? [Text(providerPaises.errorContinentes!)]
+                : _creaListaContinentes(
+                    providerPaises.listaContinentes,
+                  ),
           ),
+        ),
+      ),
     );
   }
 }
 
-List<Widget> _creaListaContinentes(List<Continente> listaContinentes) {
+List<Widget> _creaListaContinentes(
+    List<Continente>? listaContinentes) {
+  if (listaContinentes == null) {
+    return [const MyCircularProgressIndicator()];
+  }
+
   List<Widget> listaWidgets = [];
 
   for (Continente continente in listaContinentes) {
@@ -64,10 +67,10 @@ class ContinenteRoundButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push<void>(
+        Navigator.push(
           context,
-          MaterialPageRoute<void>(
-            builder: (BuildContext context) =>
+          MaterialPageRoute(
+            builder: (context) =>
                 PaisesScreen(nombreContinente: nombre),
           ),
         );
@@ -75,9 +78,12 @@ class ContinenteRoundButton extends StatelessWidget {
       child: CircleAvatar(
         radius: 110,
         backgroundImage: NetworkImage(imagen),
-        child: Container(
-          color: Colors.white,
-          child: Text(nombre, style: Theme.of(context).textTheme.displayMedium),
+        child: Text(
+          nombre,
+          style: Theme.of(context)
+              .textTheme
+              .displayMedium!
+              .copyWith(backgroundColor: Colors.transparent),
         ),
       ),
     );

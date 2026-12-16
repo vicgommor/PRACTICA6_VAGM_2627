@@ -1,36 +1,41 @@
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:paisesgui/providers/paises_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:paisesgui/domain/entities/pais.dart';
-import 'package:paisesgui/ui/screens/infopais_general.dart';
+import 'package:paisesgui/ui/screens/infopais_nav.dart';
 import 'package:paisesgui/ui/widgets/my_circular_progress_indicator.dart';
 
 class PaisesScreen extends StatelessWidget {
-  const PaisesScreen({super.key, required this.nombreContinente});
+  const PaisesScreen({
+    super.key,
+    required this.nombreContinente,
+  });
 
   final String nombreContinente;
 
   @override
   Widget build(BuildContext context) {
     var providerPaises = Provider.of<PaisesProvider>(context);
+
     providerPaises.continenteActual = nombreContinente;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("Paises de ${nombreContinente}"),
+        title: Text(nombreContinente),
       ),
-      body: providerPaises.errorPaises != null
-          ? Center(child: Text(providerPaises.errorPaises!))
-          : providerPaises.listaPaises == null
-              ? const MyCircularProgressIndicator()
-              : providerPaises.listaPaises!.isEmpty
-                  ? const Center(child: Text("No hay datos disponibles"))
-                  : Center(
-            child: _creaListaPaises(providerPaises.listaPaises!),
-          ),
+      body: Center(
+        child: providerPaises.errorPaises != null
+            ? Text(providerPaises.errorPaises!)
+            : _creaListaPaises(providerPaises.listaPaises),
+      ),
     );
   }
 
-  Widget _creaListaPaises(List<Pais> paises) {
+  Widget _creaListaPaises(List<Pais>? paises) {
+    if (paises == null) {
+      return const MyCircularProgressIndicator();
+    }
+
     return ListView.builder(
       itemCount: paises.length,
       itemBuilder: (BuildContext context, int index) {
@@ -57,15 +62,19 @@ class PaisCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push<void>(
+        Navigator.push(
           context,
-          MaterialPageRoute<void>(
-            builder: (BuildContext context) =>
-                InfoPaisGeneral(nombrePais: nombre),
+          MaterialPageRoute(
+            builder: (context) =>
+                InfoPaisNav(nombrePais: nombre),
           ),
         );
       },
       child: Card(
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
         child: Stack(
           children: [
             Image(
@@ -77,9 +86,14 @@ class PaisCard extends StatelessWidget {
             Positioned(
               bottom: 30,
               left: 20,
-              child: Container(
-                color: Colors.white,
-                child: Text(nombre, style: Theme.of(context).textTheme.displaySmall),
+              child: Text(
+                nombre,
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall!
+                    .copyWith(
+                      backgroundColor: Colors.transparent,
+                    ),
               ),
             ),
           ],

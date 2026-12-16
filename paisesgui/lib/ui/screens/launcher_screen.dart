@@ -13,12 +13,11 @@ class MyRegisterForm extends StatefulWidget {
 
 // Creamos una clase de tipo State
 class MyRegisterFormState extends State<MyRegisterForm> {
-  // Para esta clase vamos a crear una clave global, de tipo
-  // FormState que nos sirva para identificar el widget en
-  // el árbol de widgets y por tanto poder validar el formulario.
-
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _controlador = TextEditingController();
+
+  final TextEditingController _controlador =
+      TextEditingController();
+
   final TextEditingController _controladorPassword =
       TextEditingController();
 
@@ -32,6 +31,7 @@ class MyRegisterFormState extends State<MyRegisterForm> {
           child: ListView(
             padding: const EdgeInsets.all(16.0),
             children: <Widget>[
+              Column(),
               createEmailFormField(),
               createPasswordFormField(),
               createSubmitButton(context),
@@ -45,13 +45,11 @@ class MyRegisterFormState extends State<MyRegisterForm> {
   @override
   void initState() {
     super.initState();
-    // Inicializamos el texto del controlador
     _controlador.text = "";
   }
 
   @override
   void dispose() {
-    // Liberamos los controladores
     _controlador.dispose();
     _controladorPassword.dispose();
     super.dispose();
@@ -65,7 +63,8 @@ class MyRegisterFormState extends State<MyRegisterForm> {
           return 'La dirección de correo no puede estar vacia';
         }
 
-        final regexCorreo = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+        final regexCorreo =
+            RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
 
         if (!regexCorreo.hasMatch(value ?? "")) {
           return 'La dirección de correo no es válida';
